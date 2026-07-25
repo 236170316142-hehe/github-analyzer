@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeveloperAnalysisResponse",
+  "type": "object",
+  "required": [
+    "archetype",
+    "confidence",
+    "strengths",
+    "risks",
+    "recommendations",
+    "summary",
+    "resume"
+  ],
+  "properties": {
+    "archetype": { "type": "string" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "strengths": { "type": "array", "items": { "type": "string" } },
+    "risks": { "type": "array", "items": { "type": "string" } },
+    "recommendations": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string" },
+    "resume": {
+      "type": "object",
+      "required": ["headline", "professionalSummary", "keySkills", "highlights"],
+      "properties": {
+        "headline": { "type": "string" },
+        "professionalSummary": { "type": "string" },
+        "keySkills": { "type": "array", "items": { "type": "string" } },
+        "highlights": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
